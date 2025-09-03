@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Happy Birthday Prapthiiii ❤️</title>
+<style>
+  body {
+    margin:0; overflow:hidden;
+    font-family:'Poppins',sans-serif;
+    text-align:center; background:#fff0f6;
+  }
+  .center { margin-top:20vh; }
+  button {
+    padding:15px 25px; font-size:20px;
+    border:none; border-radius:12px;
+    background:#ff4d6d; color:white; cursor:pointer;
+    box-shadow:0 4px 10px rgba(0,0,0,0.2);
+  }
+  #cakeSection { display:none; margin-top:20px; }
+  #cakeMsg { font-size:28px; margin-top:15px; font-weight:bold; color:#ff3366; }
+  #loveMsg { font-size:20px; margin-top:10px; color:#333; }
+  #wishForm { margin-top:20px; }
+  textarea {
+    padding:10px; width:250px; margin-top:8px;
+    border-radius:8px; border:1px solid #ccc; resize:none;
+  }
+  .balloon {
+    position:fixed; bottom:-120px;
+    width:40px; height:55px; border-radius:50%;
+    background: pink; animation: rise 8s linear forwards;
+    z-index:3;
+  }
+  @keyframes rise {
+    from { transform:translateY(0); opacity:1; }
+    to { transform:translateY(-120vh); opacity:0; }
+  }
+  #cakeImg {
+    width:200px; cursor:pointer;
+    transition: transform 0.3s;
+  }
+  #cakeImg:hover { transform: scale(1.05); }
+  .sparkle {
+    position:fixed; width:6px; height:6px; background:yellow;
+    border-radius:50%; animation: twinkle 2s infinite;
+  }
+  @keyframes twinkle {
+    0% { opacity:0; transform:scale(0.5); }
+    50% { opacity:1; transform:scale(1.5); }
+    100% { opacity:0; transform:scale(0.5); }
+  }
+</style>
+</head>
+<body>
+
+<div class="center">
+  <button id="surpriseBtn">🎁 Surprise</button>
+
+  <div id="cakeSection">
+    <h2 id="cakeMsg"></h2>
+    <p>🎂 Swipe / click the cake to blow the candles!</p>
+    <img id="cakeImg" src="https://i.ibb.co/ZxTgGbR/cake.png">
+    <div id="loveMsg">I love you the most 💖</div>
+
+    <form id="wishForm" action="https://formspree.io/f/xzzakbog" method="POST">
+      <p>✨ Make a wish and send it to me:</p>
+      <textarea name="wish" placeholder="Type your wish here..." required></textarea><br>
+      <button type="submit">Send Wish</button>
+    </form>
+  </div>
+</div>
+
+<!-- Confetti + Fireworks -->
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+<script>
+const surpriseBtn = document.getElementById("surpriseBtn");
+const cakeSection = document.getElementById("cakeSection");
+const cakeMsg = document.getElementById("cakeMsg");
+const cakeImg = document.getElementById("cakeImg");
+
+// 🎈 Balloons
+function launchBalloons(count=12){
+  for(let i=0;i<count;i++){
+    const b=document.createElement("div");
+    b.className="balloon";
+    b.style.left=Math.random()*100+"%";
+    b.style.background=`hsl(${Math.random()*360},80%,70%)`;
+    b.style.animationDuration=(6+Math.random()*4)+"s";
+    document.body.appendChild(b);
+    setTimeout(()=>b.remove(),10000);
+  }
+}
+
+// ✨ Sparkle effect
+function sparkleEffect(){
+  for(let i=0;i<12;i++){
+    const s=document.createElement("div");
+    s.className="sparkle";
+    s.style.top=Math.random()*100+"%";
+    s.style.left=Math.random()*100+"%";
+    document.body.appendChild(s);
+    setTimeout(()=>s.remove(),2000);
+  }
+}
+
+// 🎉 Surprise button
+surpriseBtn.addEventListener("click",()=>{
+  surpriseBtn.style.display="none";
+  cakeSection.style.display="block";
+  launchBalloons();
+  confetti({particleCount:150,spread:100,origin:{y:0.9}});
+  sparkleEffect();
+});
+
+// 🎆 Fireworks effect (on birthday msg)
+function fireworks(){
+  let duration = 3 * 1000;
+  let end = Date.now() + duration;
+  (function frame(){
+    confetti({
+      particleCount: 80,
+      spread: 120,
+      startVelocity: 60,
+      origin: { x: Math.random(), y: Math.random() - 0.2 }
+    });
+    if(Date.now() < end) requestAnimationFrame(frame);
+  })();
+}
+
+// 🎂 Blow out candles
+cakeImg.addEventListener("click",()=>{
+  cakeMsg.textContent="Happyyy Birthdayyyy Prapthiiii!! ❤️";
+  fireworks();
+});
+</script>
+
+</body>
+</html>
